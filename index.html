@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GharMart | Global Marketplace</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#08704d;--dark:#123b2c;--gold:#d9ad53;--orange:#ed6b24;--bg:#f5f6f7}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:var(--bg)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;border-bottom:1px solid #eee;padding:9px 4%;display:flex;justify-content:space-between;font-size:12px;color:#555}
+.header{background:white;padding:17px 4%;display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;color:var(--green);white-space:nowrap}
+.logo span{color:var(--gold)}
+.search{display:flex;flex:1;border:2px solid var(--green);border-radius:30px;overflow:hidden;max-width:720px}
+.search input{flex:1;min-width:80px;padding:13px 18px;border:0;outline:0}
+.search select{border:0;border-left:1px solid #ddd;padding:0 8px;background:white}
+.search button{background:var(--green);color:white;border:0;padding:0 25px}
+.head-actions{display:flex;gap:14px;align-items:center;font-size:13px}
+.head-actions button{border:0;background:white}
+.join{background:var(--orange)!important;color:white!important;padding:12px 17px;border-radius:25px;font-weight:bold}
+.nav{background:#fff;padding:13px 4%;display:flex;gap:28px;overflow:auto;border-top:1px solid #f1f1f1;white-space:nowrap;font-size:14px}
+.nav a:first-child{color:var(--green);font-weight:bold}
+.container{max-width:1400px;margin:auto;padding:20px 4%}
+.breadcrumb{font-size:12px;color:#777;margin-bottom:15px}
+.hero-layout{display:grid;grid-template-columns:225px 1fr 245px;gap:14px}
+.box{background:white;border-radius:9px;border:1px solid #eee}
+.category-side{padding:17px}
+.category-side h3{font-size:16px;margin:0 0 14px}
+.cat-link{display:block;padding:10px 5px;border-bottom:1px solid #f1f1f1;font-size:13px;color:#454545;cursor:pointer}
+.cat-link:hover{color:var(--green);padding-left:10px}
+.hero{min-height:330px;padding:35px;background:linear-gradient(120deg,#0b5038,#14835b);color:white;border-radius:9px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:35px solid #ffffff18;border-radius:50%;right:-65px;bottom:-90px}
+.hero-content{position:relative;z-index:1;max-width:500px}
+.hero h1{font-size:38px;line-height:1.15;margin:12px 0}
+.hero p{line-height:1.6;color:#e2eee7}
+.hero .btn{background:var(--gold);color:#222;border:0;padding:13px 22px;border-radius:25px;font-weight:bold}
+.pill{background:#ffffff25;border-radius:20px;padding:7px 12px;font-size:12px}
+.account-box{padding:20px;text-align:center}
+.account-box h3{margin:5px 0}
+.account-box p{font-size:12px;color:#777;line-height:1.5}
+.account-box button{width:100%;margin:5px 0;padding:11px;border-radius:22px;border:1px solid var(--green);color:var(--green);background:white;font-weight:bold}
+.account-box .primary{background:var(--orange);border-color:var(--orange);color:white}
+.account-icon{font-size:36px;margin:5px}
+.benefit{padding:14px 5px;border-top:1px solid #eee;text-align:left;font-size:12px}
+.section{margin-top:23px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.section-head h2{font-size:21px;margin:0;color:#26392f}
+.section-head a{font-size:12px;color:var(--green)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service{padding:18px;background:white;border:1px solid #eee;border-radius:9px}
+.service .ico{font-size:26px}
+.service strong{display:block;margin:8px 0;font-size:14px}
+.service p{font-size:12px;color:#777;margin:0;line-height:1.5}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.product{background:white;border:1px solid #eee;border-radius:8px;overflow:hidden}
+.product-img{height:145px;background:#f1f4f1;display:flex;align-items:center;justify-content:center;font-size:53px}
+.product-body{padding:12px}
+.product-body h3{font-size:14px;margin:6px 0;min-height:33px}
+.price{font-weight:bold;color:#222;font-size:16px}
+.product-body p{font-size:11px;color:#888}
+.product-body button{background:var(--green);color:white;border:0;border-radius:4px;padding:9px;width:100%;font-size:12px}
+.tag{font-size:10px;color:var(--green);background:#e7f3eb;padding:5px 7px;border-radius:3px}
+.sourcing{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.source-card{background:white;border:1px solid #eee;border-radius:9px;padding:22px}
+.source-card h3{color:var(--green)}
+.source-card p{color:#777;font-size:13px;line-height:1.6}
+.source-card button{background:var(--orange);color:white;border:0;border-radius:5px;padding:11px 17px}
+.formbox{max-width:550px;margin:25px auto;background:white;border:1px solid #eee;border-radius:10px;padding:25px}
+.formbox h2{color:var(--green)}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px}
+.field textarea{min-height:80px}
+.btn{padding:11px 18px;background:var(--green);color:white;border:0;border-radius:5px;font-weight:bold}
+.btn.orange{background:var(--orange)}
+.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tabs button{padding:10px 13px;background:#eaf2ec;color:var(--green);border:0;border-radius:5px}
+.panel{background:white;border:1px solid #eee;border-radius:8px;padding:18px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.item{padding:12px 0;border-bottom:1px solid #eee;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#eaf4ed;padding:15px;border-radius:6px;font-size:12px}
+.stat b{display:block;font-size:24px;color:var(--green);margin-top:7px}
+footer{background:#142e23;color:white;padding:35px 5% 20px;margin-top:30px}
+.footgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+footer h3{color:var(--gold)}
+footer a{display:block;font-size:12px;margin:10px 0;color:#d8e5dc}
+footer p{font-size:12px;color:#c5d2c9;line-height:1.6}
+.copyright{border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
+#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123b2c;color:white;padding:13px 20px;border-radius:6px;z-index:50}
+@media(max-width:950px){
+ .hero-layout{grid-template-columns:190px 1fr}
+ .account-box{grid-column:1/-1}
+ .account-box .benefit{display:inline-block;width:32%}
+ .product-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+ .top{justify-content:center;gap:8px}
+ .header{justify-content:center;gap:12px}
+ .search{order:3;flex-basis:100%}
+ .head-actions{justify-content:center}
+ .nav{gap:17px}
+ .container{padding:15px 3%}
+ .hero-layout{grid-template-columns:1fr}
+ .category-side{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .category-side h3{grid-column:1/-1}
+ .hero{min-height:270px;padding:25px}
+ .hero h1{font-size:30px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-img{height:115px}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .sourcing{grid-template-columns:1fr}
+ .footgrid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+ <span>Welcome to GharMart Pakistan</span>
+ <span>Buyer Protection • Seller Network • Online Marketplace</span>
+</div>
+
+<header class="header">
+ <a class="logo" href="#home">GHAR<span>MART</span></a>
+ <form class="search" onsubmit="event.preventDefault();search()">
+  <input id="q" placeholder="What are you looking for today?">
+  <select id="searchType"><option>Products</option><option>Suppliers</option></select>
+  <button>Search</button>
+ </form>
+ <div class="head-actions">
+  <button onclick="show('cart')">🛒 Cart <span id="count">0</span></button>
+  <button onclick="show('account')">Sign In</button>
+  <button class="join" onclick="show('register')">Join Free</button>
+ </div>
+</header>
+
+<nav class="nav">
+ <a href="#home">Home</a>
+ <a href="#categories">All Categories</a>
+ <a href="#products">Products</a>
+ <a href="#suppliers">Suppliers</a>
+ <a href="#services">Trade Services</a>
+ <a href="#partner">Sell on GharMart</a>
+ <a href="#about">About Us</a>
+</nav>
+
+<main id="home">
+<div class="container">
+ <div class="breadcrumb">Home / Global Marketplace / Pakistan</div>
+ <div class="hero-layout">
+  <aside class="box category-side" id="categories">
+   <h3>All Categories</h3>
+   <div class="cat-link" onclick="category('Electronics')">📱 Electronics</div>
+   <div class="cat-link" onclick="category('Fashion')">👕 Apparel & Fashion</div>
+   <div class="cat-link" onclick="category('Home')">🏠 Home & Kitchen</div>
+   <div class="cat-link" onclick="category('Beauty')">✨ Beauty & Personal Care</div>
+   <div class="cat-link" onclick="category('Sports')">⚽ Sports & Outdoors</div>
+   <div class="cat-link" onclick="category('Machinery')">⚙️ Machinery</div>
+   <div class="cat-link" onclick="category('Other')">📦 Other Products</div>
+  </aside>
+
+  <section class="hero">
+   <div class="hero-content">
+    <span class="pill">GHARMART GLOBAL MARKETPLACE</span>
+    <h1>Source Products.<br>Find Suppliers.<br>Grow Your Business.</h1>
+    <p>Discover wholesale products, connect with sellers and explore new business opportunities.</p>
+    <button class="btn" onclick="show('products')">Explore Products →</button>
+   </div>
+  </section>
+
+  <aside class="box account-box">
+   <div class="account-icon">👋</div>
+   <h3>Welcome to GharMart</h3>
+   <p>Sign in to discover products and manage your business.</p>
+   <button class="primary" onclick="show('account')">Sign In</button>
+   <button onclick="show('register')">Join Free</button>
+   <div class="benefit">🛡️ Buyer & Seller Accounts</div>
+   <div class="benefit">📦 Product Discovery</div>
+   <div class="benefit">🤝 Business Connections</div>
+  </aside>
+ </div>
+
+ <section class="section" id="services">
+  <div class="services">
+   <div class="service"><div class="ico">🛡️</div><strong>Buyer Protection</strong><p>Explore safer shopping options.</p></div>
+   <div class="service"><div class="ico">🏭</div><strong>Verified Suppliers</strong><p>Supplier verification can be added.</p></div>
+   <div class="service"><div class="ico">🚚</div><strong>Shipping Support</strong><p>Connect delivery partners.</p></div>
+   <div class="service"><div class="ico">💬</div><strong>Business Enquiries</strong><p>Connect with sellers and suppliers.</p></div>
+  </div>
+ </section>
+
+ <section class="section" id="products">
+  <div class="section-head"><h2>Recommended for You</h2><a href="#products">View All Products →</a></div>
+  <div class="product-grid" id="productList"></div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><h2>Wholesale & Business Opportunities</h2></div>
+  <div class="sourcing">
+   <div class="source-card"><h3>📦 Wholesale Products</h3><p>Discover bulk products and contact suppliers for business orders.</p><button onclick="show('products')">Browse Products</button></div>
+   <div class="source-card"><h3>🏭 Become a Supplier</h3><p>List your products and connect with interested buyers.</p><button onclick="show('partner')">Join as Supplier</button></div>
+  </div>
+ </section>
+
+ <section class="section" id="suppliers">
+  <div class="section-head"><h2>Connect with Suppliers</h2></div>
+  <div class="panel"><h3>Looking for a Product or Supplier?</h3><p>Submit a product enquiry to tell sellers what you need.</p><button class="btn" onclick="show('enquiry')">Post an Enquiry</button></div>
+ </section>
+
+ <section class="section" id="about">
+  <div class="panel">
+   <h2>About GharMart</h2>
+   <p>GharMart is an online marketplace concept connecting buyers, sellers and suppliers through product discovery and business opportunities.</p>
+   <p><b>Owner & Founder: Mian Abdullah Gulzar</b></p>
+  </div>
+ </section>
+</div>
+</main>
+
+<section class="container hidden" id="productsPage">
+ <div class="section-head"><h2>Marketplace Products</h2><select id="filter" onchange="category(this.value)"><option>All</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Machinery</option><option>Other</option></select></div>
+ <div class="product-grid" id="allProducts"></div>
+</section>
+
+<section class="container hidden" id="cart">
+ <h2>Shopping Cart</h2><div class="panel" id="cartList"></div>
+ <div class="row"><h3 id="total">Total: Rs. 0</h3><button class="btn orange" onclick="show('checkout')">Proceed to Checkout</button></div>
+</section>
+
+<section class="container hidden" id="checkout">
+ <div class="formbox"><h2>Checkout</h2>
+ <div class="field"><label>Full Name</label><input id="buyerName" required></div>
+ <div class="field"><label>Phone Number</label><input id="buyerPhone" required></div>
+ <div class="field"><label>Email</label><input id="buyerEmail" type="email"></div>
+ <div class="field"><label>Country</label><input id="buyerCountry" value="Pakistan"></div>
+ <div class="field"><label>City</label><input id="buyerCity" required></div>
+ <div class="field"><label>Delivery Address</label><input id="buyerAddress" required></div>
+ <button class="btn orange" onclick="checkout()">Submit Demo Order</button>
+ </div>
+</section>
+
+<section class="container hidden" id="account">
+ <div class="formbox"><h2>Sign In</h2>
+ <div class="field"><label>Email</label><input id="loginEmail" type="email"></div>
+ <div class="field"><label>Password</label><input id="loginPassword" type="password"></div>
+ <button class="btn" onclick="login()">Sign In</button>
+ <p>New here? <a href="#" onclick="show('register')" style="color:var(--green)">Join Free</a></p>
+ </div>
+</section>
+
+<section class="container hidden" id="register">
+ <div class="formbox"><h2>Create Your Account</h2>
+ <div class="field"><label>Full Name</label><input id="regName"></div>
+ <div class="field"><label>Email</label><input id="regEmail" type="email"></div>
+ <div class="field"><label>Phone</label><input id="regPhone"></div>
+ <div class="field"><label>Password</label><input id="regPassword" type="password"></div>
+ <div class="field"><label>Account Type</label><select id="regRole"><option value="buyer">Buyer</option><option value="seller">Seller</option></select></div>
+ <button class="btn orange" onclick="register()">Create Account</button>
+ </div>
+</section>
+
+<section class="container hidden" id="partner">
+ <div class="formbox"><h2>Join GharMart as a Seller</h2>
+ <div class="field"><label>Business / Full Name</label><input id="pName"></div>
+ <div class="field"><label>Email</label><input id="pEmail" type="email"></div>
+ <div class="field"><label>Phone / WhatsApp</label><input id="pPhone"></div>
+ <div class="field"><label>Country</label><input id="pCountry" value="Pakistan"></div>
+ <div class="field"><label>Business Type</label><select id="pType"><option>Product Seller</option><option>Supplier / Manufacturer</option><option>Commission Partner</option></select></div>
+ <button class="btn orange" onclick="applyPartner()">Submit Application</button>
+ </div>
+</section>
+
+<section class="container hidden" id="enquiry">
+ <div class="formbox"><h2>Post a Buying Enquiry</h2>
+ <div class="field"><label>Product Required</label><input id="eProduct"></div>
+ <div class="field"><label>Quantity Needed</label><input id="eQuantity"></div>
+ <div class="field"><label>Your Email</label><input id="eEmail" type="email"></div>
+ <div class="field"><label>Details</label><textarea id="eDetails"></textarea></div>
+ <button class="btn" onclick="submitEnquiry()">Submit Enquiry</button>
+ </div>
+</section>
+
+<section class="container hidden" id="dashboard">
+ <div class="row"><h2>My Dashboard</h2><button class="btn" onclick="logout()">Logout</button></div>
+ <div class="panel" id="profile"></div>
+ <div id="buyerArea" class="panel hidden"><h3>My Orders</h3><div id="myOrders"></div></div>
+ <div id="sellerArea" class="panel hidden">
+  <h3>My Product Listings</h3>
+  <div class="field"><label>Product Name</label><input id="spName"></div>
+  <div class="field"><label>Category</label><select id="spCategory"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Machinery</option><option>Other</option></select></div>
+  <div class="field"><label>Price (PKR)</label><input id="spPrice" type="number"></div>
+  <div class="field"><label>Description</label><input id="spDesc"></div>
+  <button class="btn" onclick="sellerAdd()">Add Product</button>
+  <div id="myListings"></div>
+ </div>
+</section>
+
+<section class="container hidden" id="admin">
+ <div class="formbox" id="adminLoginBox"><h2>Owner Admin Login</h2>
+ <div class="field"><label>Demo Password</label><input id="adminPass" type="password"></div>
+ <button class="btn" onclick="adminLogin()">Login</button>
+ <p class="muted">Demo only: GM2026</p></div>
+ <div id="adminArea" class="hidden">
+  <h2>GharMart Admin Dashboard</h2>
+  <div class="stats">
+   <div class="stat">Products<b id="sProducts">0</b></div>
+   <div class="stat">Orders<b id="sOrders">0</b></div>
+   <div class="stat">Users<b id="sUsers">0</b></div>
+   <div class="stat">Partners<b id="sPartners">0</b></div>
+  </div>
+  <div class="tabs">
+   <button onclick="adminTab('addTab')">Add Product</button>
+   <button onclick="adminTab('ordersTab')">Orders</button>
+   <button onclick="adminTab('usersTab')">Users</button>
+   <button onclick="adminTab('partnersTab')">Partners</button>
+   <button onclick="adminTab('productsTab')">Manage Products</button>
+   <button onclick="adminLogout()">Logout</button>
+  </div>
+  <div id="addTab" class="panel">
+   <h3>Add New Product</h3>
+   <div class="field"><label>Product Name</label><input id="aName"></div>
+   <div class="field"><label>Category</label><select id="aCat"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Machinery</option><option>Other</option></select></div>
+   <div class="field"><label>Price</label><input id="aPrice" type="number"></div>
+   <div class="field"><label>Product Emoji</label><input id="aEmoji" placeholder="📦"></div>
+   <div class="field"><label>Description</label><input id="aDesc"></div>
+   <button class="btn" onclick="adminAdd()">Publish Product</button>
+  </div>
+  <div id="ordersTab" class="panel hidden"><h3>Orders</h3><div id="adminOrders"></div></div>
+  <div id="usersTab" class="panel hidden"><h3>Users</h3><div id="adminUsers"></div></div>
+  <div id="partnersTab" class="panel hidden"><h3>Partner Applications</h3><div id="adminPartners"></div></div>
+  <div id="productsTab" class="panel hidden"><h3>Product Management</h3><div id="adminProducts"></div></div>
+ </div>
+</section>
+
+<footer>
+ <div class="footgrid">
+  <div><h3>GHARMART</h3><p>Your online marketplace for products, suppliers and business opportunities.</p></div>
+  <div><h3>Marketplace</h3><a href="#products" onclick="show('products')">Products</a><a href="#categories">Categories</a><a href="#suppliers">Suppliers</a></div>
+  <div><h3>For Business</h3><a href="#partner" onclick="show('partner')">Become a Seller</a><a href="#enquiry" onclick="show('enquiry')">Post an Enquiry</a></div>
+  <div><h3>Support</h3><a href="#about">About GharMart</a><a href="#account" onclick="show('account')">My Account</a></div>
+ </div>
+ <div class="copyright">Owner & Founder: Mian Abdullah Gulzar<br>© 2026 GharMart Pakistan. All rights reserved.</div>
+</footer>
+<div id="toast"></div>
+
+<script>
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+let products=get('gm2_products',[
+{id:1,name:'Wireless Headphones',category:'Electronics',price:3500,emoji:'🎧',desc:'Wireless audio accessory',seller:'GharMart'},
+{id:2,name:'Smart Watch',category:'Electronics',price:4200,emoji:'⌚',desc:'Modern watch',seller:'GharMart'},
+{id:3,name:'Men Premium T-Shirt',category:'Fashion',price:1500,emoji:'👕',desc:'Casual clothing',seller:'GharMart'},
+{id:4,name:'Kitchen Organizer',category:'Home',price:1800,emoji:'🏠',desc:'Home storage solution',seller:'GharMart'},
+{id:5,name:'Beauty Care Set',category:'Beauty',price:2100,emoji:'✨',desc:'Personal care collection',seller:'GharMart'},
+{id:6,name:'Sports Accessories',category:'Sports',price:1200,emoji:'⚽',desc:'Sports essentials',seller:'GharMart'},
+{id:7,name:'Power Tools',category:'Machinery',price:6500,emoji:'⚙️',desc:'Workshop equipment',seller:'GharMart'},
+{id:8,name:'Travel Backpack',category:'Other',price:2300,emoji:'🎒',desc:'Everyday backpack',seller:'GharMart'}
+]);
+let cart=get('gm2_cart',[]),orders=get('gm2_orders',[]),users=get('gm2_users',[]),partners=get('gm2_partners',[]),enquiries=get('gm2_enquiries',[]);
+let user=get('gm2_user',null),activeFilter='All';
+function notify(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2500)}
+function show(id){
+ document.querySelectorAll('main,body>section.container').forEach(x=>x.classList.add('hidden'));
+ if(id==='products')id='productsPage';
+ let e=document.getElementById(id);if(e)e.classList.remove('hidden');
+ window.scrollTo(0,0);
+ if(id==='cart')renderCart();
+ if(id==='productsPage')renderAllProducts();
+ if(id==='dashboard')renderDashboard();
+}
+function card(p){return `<article class="product"><div class="product-img">${safe(p.emoji||'📦')}</div><div class="product-body"><span class="tag">${safe(p.category)}</span><h3>${safe(p.name)}</h3><div class="price">${money(p.price)}</div><p>${safe(p.desc||'')}</p><p>Seller: ${safe(p.seller||'GharMart')}</p><button onclick="addCart(${p.id})">Add to Cart</button></div></article>`}
+function renderHomeProducts(){
+ document.getElementById('productList').innerHTML=products.slice(0,10).map(card).join('');
+}
+function renderAllProducts(){
+ let q=document.getElementById('q').value.toLowerCase();
+ let arr=products.filter(p=>(activeFilter==='All'||p.category===activeFilter)&&(`${p.name} ${p.category} ${p.desc}`).toLowerCase().includes(q));
+ document.getElementById('allProducts').innerHTML=arr.map(card).join('')||'No products found.';
+ document.getElementById('filter').value=activeFilter;
+}
+function search(){
+ activeFilter='All';show('products');
+ document.getElementById('q').value=document.getElementById('q').value;
+ renderAllProducts();
+}
+function category(c){activeFilter=c||'All';show('products');renderAllProducts()}
+function addCart(id){
+ let x=cart.find(a=>a.id===id);if(x)x.qty++;else cart.push({id,qty:1});
+ put('gm2_cart',cart);renderCart();notify('Added to cart');
+}
+function renderCart(){
+ let total=0;
+ document.getElementById('cartList').innerHTML=cart.map(c=>{
+ let p=products.find(x=>x.id===c.id);if(!p)return '';
+ total+=p.price*c.qty;
+ return `<div class="item row"><span>${safe(p.name)} × ${c.qty} — ${money(p.price*c.qty)}</span><button class="btn" onclick="removeItem(${p.id})">Remove</button></div>`;
+ }).join('')||'Your cart is empty.';
+ document.getElementById('total').textContent='Total: '+money(total);
+ document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);put('gm2_cart',cart);renderCart()}
+function checkout(){
+ if(!cart.length)return notify('Cart is empty');
+ let name=document.getElementById('buyerName').value,phone=document.getElementById('buyerPhone').value,city=document.getElementById('buyerCity').value,address=document.getElementById('buyerAddress').value;
+ if(!name||!phone||!city||!address)return notify('Complete all required fields');
+ let total=cart.reduce((s,c)=>s+(products.find(p=>p.id===c.id)?.price||0)*c.qty,0);
+ orders.push({id:Date.now(),buyer:user?.email||document.getElementById('buyerEmail').value,name,phone,city,address,country:document.getElementById('buyerCountry').value,items:cart,total,status:'New'});
+ put('gm2_orders',orders);cart=[];put('gm2_cart',cart);renderCart();notify('Demo order saved');show('dashboard');
+}
+function register(){
+ let name=document.getElementById('regName').value,email=document.getElementById('regEmail').value.toLowerCase(),phone=document.getElementById('regPhone').value,password=document.getElementById('regPassword').value,role=document.getElementById('regRole').value;
+ if(!name||!email||!phone||password.length<6)return notify('Enter all details; password needs 6 characters');
+ if(users.some(u=>u.email===email))return notify('Email already exists');
+ let u={id:Date.now(),name,email,phone,password,role};users.push(u);put('gm2_users',users);user={id:u.id,name,email,role};put('gm2_user',user);notify('Demo account created');show('dashboard');
+}
+function login(){
+ let email=document.getElementById('loginEmail').value.toLowerCase(),password=document.getElementById('loginPassword').value;
+ let u=users.find(x=>x.email===email&&x.password===password);
+ if(!u)return notify('Incorrect login details');
+ user={id:u.id,name:u.name,email:u.email,role:u.role};put('gm2_user',user);show('dashboard');
+}
+function logout(){user=null;put('gm2_user',null);notify('Logged out');show('home')}
+function renderDashboard(){
+ if(!user){show('account');return}
+ document.getElementById('profile').innerHTML=`<h3>Welcome, ${safe(user.name)}</h3><p>${safe(user.email)} | ${safe(user.role)}</p>`;
+ document.getElementById('buyerArea').classList.toggle('hidden',user.role!=='buyer');
+ document.getElementById('sellerArea').classList.toggle('hidden',user.role!=='seller');
+ document.getElementById('myOrders').innerHTML=orders.filter(o=>o.buyer===user.email).map(o=>`<div class="item">Order #${o.id} — ${money(o.total)} — ${safe(o.status)}</div>`).join('')||'No orders yet.';
+ renderListings();
+}
+function sellerAdd(){
+ if(!user||user.role!=='seller')return;
+ let name=document.getElementById('spName').value,price=Number(document.getElementById('spPrice').value);
+ if(!name||price<=0)return notify('Enter product and price');
+ products.push({id:Date.now(),name,category:document.getElementById('spCategory').value,price,desc:document.getElementById('spDesc').value,emoji:'📦',seller:user.email});
+ put('gm2_products',products);renderHomeProducts();renderListings();notify('Product added');
+}
+function renderListings(){
+ if(!user)return;
+ document.getElementById('myListings').innerHTML=products.filter(p=>p.seller===user.email).map(p=>`<div class="item">${safe(p.name)} — ${money(p.price)}</div>`).join('')||'No listings yet.';
+}
+function applyPartner(){
+ let name=document.getElementById('pName').value,email=document.getElementById('pEmail').value,phone=document.getElementById('pPhone').value;
+ if(!name||!email||!phone)return notify('Complete required fields');
+ partners.push({name,email,phone,country:document.getElementById('pCountry').value,type:document.getElementById('pType').value});
+ put('gm2_partners',partners);notify('Demo application submitted');show('home');
+}
+function submitEnquiry(){
+ let product=document.getElementById('eProduct').value,email=document.getElementById('eEmail').value;
+ if(!product||!email)return notify('Enter product and email');
+ enquiries.push({product,email,quantity:document.getElementById('eQuantity').value,details:document.getElementById('eDetails').value});
+ put('gm2_enquiries',enquiries);notify('Demo enquiry saved');show('home');
+}
+function adminLogin(){
+ if(document.getElementById('adminPass').value!=='GM2026')return notify('Incorrect demo password');
+ document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden');refreshAdmin();
+}
+function adminTab(id){['addTab','ordersTab','usersTab','partnersTab','productsTab'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function adminLogout(){document.getElementById('adminArea').classList.add('hidden');document.getElementById('adminLoginBox').classList.remove('hidden')}
+function adminAdd(){
+ let name=document.getElementById('aName').value,price=Number(document.getElementById('aPrice').value);
+ if(!name||price<=0)return notify('Enter product name and price');
+ products.push({id:Date.now(),name,category:document.getElementById('aCat').value,price,emoji:document.getElementById('aEmoji').value||'📦',desc:document.getElementById('aDesc').value,seller:'GharMart'});
+ put('gm2_products',products);renderHomeProducts();refreshAdmin();notify('Product added');
+}
+function refreshAdmin(){
+ document.getElementById('sProducts').textContent=products.length;
+ document.getElementById('sOrders').textContent=orders.length;
+ document.getElementById('sUsers').textContent=users.length;
+ document.getElementById('sPartners').textContent=partners.length;
+ document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="item row">${safe(p.name)} — ${money(p.price)} <button class="btn" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('');
+ document.getElementById('adminOrders').innerHTML=orders.map(o=>`<div class="item"><b>${safe(o.name)}</b><p>${safe(o.phone)} | ${safe(o.city)} | ${money(o.total)}</p><p>Status: ${safe(o.status)}</p><button class="btn" onclick="completeOrder(${o.id})">Complete</button></div>`).join('')||'No orders.';
+ document.getElementById('adminUsers').innerHTML=users.map(u=>`<div class="item">${safe(u.name)} — ${safe(u.email)} — ${safe(u.role)}</div>`).join('');
+ document.getElementById('adminPartners').innerHTML=partners.map(p=>`<div class="item">${safe(p.name)} — ${safe(p.email)} — ${safe(p.type)}</div>`).join('');
+}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);put('gm2_products',products);refreshAdmin();renderHomeProducts()}
+function completeOrder(id){let o=orders.find(x=>x.id===id);if(o)o.status='Completed';put('gm2_orders',orders);refreshAdmin()}
+renderHomeProducts();renderCart();
+</script>
+</body>
+</html>
